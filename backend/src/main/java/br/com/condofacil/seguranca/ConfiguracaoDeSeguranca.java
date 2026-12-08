@@ -37,23 +37,21 @@ public class ConfiguracaoDeSeguranca {
 			throws Exception {
 
 		http
-				//csrf
+				// csrf
 				.csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
 						.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
 				.addFilterAfter(new FiltroDeCookieCsrf(), BasicAuthenticationFilter.class)
 
-				//qual autor pode acessar o que
+				// qual autor pode acessar o que
 				.authorizeHttpRequests(regras -> regras
 						// Endereços públicos (não exigem login)
 						.requestMatchers(HttpMethod.GET, "/api/saude").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/condominios").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/autenticacao/login", "/api/autenticacao/logout")
-						.permitAll()
-
+						.permitAll().requestMatchers("/api/usuarios", "/api/usuarios/**").hasRole("SINDICO")
 						.requestMatchers("/api/**").authenticated()
 
 						.anyRequest().permitAll())
-
 
 				.formLogin(login -> login.loginPage("/login").loginProcessingUrl("/api/autenticacao/login")
 						.usernameParameter("email").passwordParameter("senha")
@@ -71,7 +69,7 @@ public class ConfiguracaoDeSeguranca {
 								HttpStatus.UNAUTHORIZED, new RespostaDeErro(MENSAGEM_DE_LOGIN_INVALIDO, Map.of())))
 						.permitAll())
 
-				//logout
+				// logout
 				// Encerra a sessão no servidor e apaga o cookie
 				.logout(logout -> logout.logoutUrl("/api/autenticacao/logout").invalidateHttpSession(true)
 						.deleteCookies("JSESSIONID")
