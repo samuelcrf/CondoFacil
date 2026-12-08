@@ -94,8 +94,8 @@ export default function PaginaDeAberturaDeChamado() {
         >
           Abrir outro chamado
         </button>
-        <Link to="/" className="btn btn-outline-secondary">
-          Voltar ao início
+        <Link to="/chamados" className="btn btn-outline-secondary">
+          Ver meus chamados
         </Link>
       </section>
     );
