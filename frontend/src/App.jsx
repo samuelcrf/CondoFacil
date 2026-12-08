@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import LayoutBase from "./componentes/LayoutBase.jsx";
 import RotaProtegida from "./componentes/RotaProtegida.jsx";
 import PaginaDeLogin from "./paginas/PaginaDeLogin.jsx";
+import PaginaDeAberturaDeChamado from "./paginas/PaginaDeAberturaDeChamado.jsx";
 import PaginaDeAcessoNegado from "./paginas/PaginaDeAcessoNegado.jsx";
 import PaginaDeCadastroDeCondominio from "./paginas/PaginaDeCadastroDeCondominio.jsx";
 import PaginaDeCadastroDeUsuario from "./paginas/PaginaDeCadastroDeUsuario.jsx";
@@ -27,6 +28,13 @@ export default function App() {
           <Route
             path="/usuarios/novo"
             element={<PaginaDeCadastroDeUsuario />}
+          />
+        </Route>
+
+        <Route element={<RotaProtegida perfisPermitidos={["MORADOR"]} />}>
+          <Route
+            path="/chamados/novo"
+            element={<PaginaDeAberturaDeChamado />}
           />
         </Route>
 
