@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { listarUsuariosDoCondominio } from "../servicos/servicoDeUsuarios.js";
 import { rotuloDoPerfil } from "../utilitarios/rotulosDePerfil.js";
 
 export default function PaginaDeUsuariosDoCondominio() {
+  // Mensagem enviada pela tela de cadastro ao voltar
+  const mensagemDeSucesso = useLocation().state?.mensagemDeSucesso;
   // Lista recebida da API, ou null enquanto carrega
   const [usuarios, setUsuarios] = useState(null);
   const [mensagemDeErro, setMensagemDeErro] = useState("");
@@ -19,7 +21,6 @@ export default function PaginaDeUsuariosDoCondominio() {
       })
       .catch((erro) => {
         if (componenteAindaExiste) {
-          // 401 sessao expirada
           setMensagemDeErro(
             erro.codigoHttp === 401
               ? "Sua sessão expirou. Entre novamente."
@@ -34,8 +35,21 @@ export default function PaginaDeUsuariosDoCondominio() {
 
   return (
     <section>
-      <h1 className="h3">Usuários do condomínio</h1>
-      <p className="text-muted">Pessoas cadastradas no seu condomínio.</p>
+      <div className="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+          <h1 className="h3">Usuários do condomínio</h1>
+          <p className="text-muted">Pessoas cadastradas no seu condomínio.</p>
+        </div>
+        <Link to="/usuarios/novo" className="btn btn-primary">
+          Novo usuário
+        </Link>
+      </div>
+
+      {mensagemDeSucesso && (
+        <div className="alert alert-success" role="status">
+          {mensagemDeSucesso}
+        </div>
+      )}
 
       {mensagemDeErro && (
         <div className="alert alert-danger" role="alert">
@@ -71,7 +85,6 @@ export default function PaginaDeUsuariosDoCondominio() {
                   <td>{usuario.nome}</td>
                   <td>{usuario.email}</td>
                   <td>{rotuloDoPerfil(usuario.perfil)}</td>
-
                   <td>{usuario.unidade ?? usuario.especialidade ?? "-"}</td>
                   <td>{usuario.telefone ?? "-"}</td>
                   <td>

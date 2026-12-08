@@ -5,6 +5,7 @@ import RotaProtegida from "./componentes/RotaProtegida.jsx";
 import PaginaDeLogin from "./paginas/PaginaDeLogin.jsx";
 import PaginaDeAcessoNegado from "./paginas/PaginaDeAcessoNegado.jsx";
 import PaginaDeCadastroDeCondominio from "./paginas/PaginaDeCadastroDeCondominio.jsx";
+import PaginaDeCadastroDeUsuario from "./paginas/PaginaDeCadastroDeUsuario.jsx";
 import PaginaDeUsuariosDoCondominio from "./paginas/PaginaDeUsuariosDoCondominio.jsx";
 import PaginaInicial from "./paginas/PaginaInicial.jsx";
 import PaginaNaoEncontrada from "./paginas/PaginaNaoEncontrada.jsx";
@@ -23,6 +24,10 @@ export default function App() {
 
         <Route element={<RotaProtegida perfisPermitidos={["SINDICO"]} />}>
           <Route path="/usuarios" element={<PaginaDeUsuariosDoCondominio />} />
+          <Route
+            path="/usuarios/novo"
+            element={<PaginaDeCadastroDeUsuario />}
+          />
         </Route>
 
         <Route path="*" element={<PaginaNaoEncontrada />} />
