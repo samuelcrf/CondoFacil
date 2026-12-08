@@ -66,6 +66,18 @@ export default function BarraDeNavegacao() {
                 </NavLink>
               </li>
             )}
+
+            {usuarioLogado?.perfil === "MORADOR" && (
+              <li className="nav-item">
+                <NavLink
+                  className="nav-link"
+                  to="/chamados/novo"
+                  onClick={fecharMenu}
+                >
+                  Novo chamado
+                </NavLink>
+              </li>
+            )}
           </ul>
 
           {!carregandoSessao && (

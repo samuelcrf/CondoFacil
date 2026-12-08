@@ -49,7 +49,8 @@ public class ConfiguracaoDeSeguranca {
 						.requestMatchers(HttpMethod.POST, "/api/condominios").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/autenticacao/login", "/api/autenticacao/logout")
 						.permitAll().requestMatchers("/api/usuarios", "/api/usuarios/**").hasRole("SINDICO")
-						.requestMatchers("/api/**").authenticated()
+						.requestMatchers(HttpMethod.POST, "/api/chamados").hasRole("MORADOR").requestMatchers("/api/**")
+						.authenticated()
 
 						.anyRequest().permitAll())
 

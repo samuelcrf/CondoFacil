@@ -12,150 +12,159 @@ import jakarta.persistence.*;
 @Table(name = "chamado")
 public class Chamado {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    // Condominio
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "condominio_id", nullable = false)
-    private Condominio condominio;
+	// Condominio
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "condominio_id", nullable = false)
+	private Condominio condominio;
 
-    // Morador
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "morador_id", nullable = false)
-    private Usuario morador;
+	// Morador
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "morador_id", nullable = false)
+	private Usuario morador;
 
-    // Prestador
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "prestador_id")
-    private Usuario prestador;
+	// Prestador
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "prestador_id")
+	private Usuario prestador;
 
-    @Column(nullable = false, length = 150)
-    private String titulo;
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 30)
+	private CategoriaDoChamado categoria = CategoriaDoChamado.OUTROS;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
-    private String descricao;
+	@Column(nullable = false, length = 150)
+	private String titulo;
 
-    @Column(name = "local_do_problema", length = 150)
-    private String localDoProblema;
+	@Column(nullable = false, columnDefinition = "TEXT")
+	private String descricao;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-    private StatusDoChamado status = StatusDoChamado.ABERTO;
+	@Column(name = "local_do_problema", length = 150)
+	private String localDoProblema;
 
-    // opcional. A ser desenvolvido mais a frente.
-    @Enumerated(EnumType.STRING)
-    @Column(length = 20)
-    private PrioridadeDoChamado prioridade;
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 30)
+	private StatusDoChamado status = StatusDoChamado.ABERTO;
 
-    
-    private LocalDate prazo;
+	// opcional. A ser desenvolvido mais a frente.
+	@Enumerated(EnumType.STRING)
+	@Column(length = 20)
+	private PrioridadeDoChamado prioridade;
 
-    @Column(name = "criado_em", nullable = false, updatable = false)
-    private Instant criadoEm;
+	private LocalDate prazo;
 
-    @Column(name = "atualizado_em", nullable = false)
-    private Instant atualizadoEm;
+	@Column(name = "criado_em", nullable = false, updatable = false)
+	private Instant criadoEm;
 
-    //construtor vazio do jpa (obrigatorio)
-    protected Chamado() {
-    }
+	@Column(name = "atualizado_em", nullable = false)
+	private Instant atualizadoEm;
 
-    public Chamado(Condominio condominio, Usuario morador, String titulo, String descricao) {
-        this.condominio = condominio;
-        this.morador = morador;
-        this.titulo = titulo;
-        this.descricao = descricao;
-    }
+	// construtor vazio do jpa (obrigatorio)
+	protected Chamado() {
+	}
 
+	public Chamado(Condominio condominio, Usuario morador, String titulo, String descricao) {
+		this.condominio = condominio;
+		this.morador = morador;
+		this.titulo = titulo;
+		this.descricao = descricao;
+	}
 
-    @PrePersist
-    void definirDatasDeCriacao() {
-        Instant agora = Instant.now();
-        this.criadoEm = agora;
-        this.atualizadoEm = agora;
-    }
+	@PrePersist
+	void definirDatasDeCriacao() {
+		Instant agora = Instant.now();
+		this.criadoEm = agora;
+		this.atualizadoEm = agora;
+	}
 
+	@PreUpdate
+	void renovarDataDeAtualizacao() {
+		this.atualizadoEm = Instant.now();
+	}
 
-    @PreUpdate
-    void renovarDataDeAtualizacao() {
-        this.atualizadoEm = Instant.now();
-    }
+	public Long getId() {
+		return id;
+	}
 
-    public Long getId() {
-        return id;
-    }
+	public Condominio getCondominio() {
+		return condominio;
+	}
 
-    public Condominio getCondominio() {
-        return condominio;
-    }
+	public Usuario getMorador() {
+		return morador;
+	}
 
-    public Usuario getMorador() {
-        return morador;
-    }
+	public Usuario getPrestador() {
+		return prestador;
+	}
 
-    public Usuario getPrestador() {
-        return prestador;
-    }
+	public void setPrestador(Usuario prestador) {
+		this.prestador = prestador;
+	}
 
-    public void setPrestador(Usuario prestador) {
-        this.prestador = prestador;
-    }
+	public CategoriaDoChamado getCategoria() {
+		return categoria;
+	}
 
-    public String getTitulo() {
-        return titulo;
-    }
+	public void setCategoria(CategoriaDoChamado categoria) {
+		this.categoria = categoria;
+	}
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
+	public String getTitulo() {
+		return titulo;
+	}
 
-    public String getDescricao() {
-        return descricao;
-    }
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
+	}
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
+	public String getDescricao() {
+		return descricao;
+	}
 
-    public String getLocalDoProblema() {
-        return localDoProblema;
-    }
+	public void setDescricao(String descricao) {
+		this.descricao = descricao;
+	}
 
-    public void setLocalDoProblema(String localDoProblema) {
-        this.localDoProblema = localDoProblema;
-    }
+	public String getLocalDoProblema() {
+		return localDoProblema;
+	}
 
-    public StatusDoChamado getStatus() {
-        return status;
-    }
+	public void setLocalDoProblema(String localDoProblema) {
+		this.localDoProblema = localDoProblema;
+	}
 
-    public void setStatus(StatusDoChamado status) {
-        this.status = status;
-    }
+	public StatusDoChamado getStatus() {
+		return status;
+	}
 
-    public PrioridadeDoChamado getPrioridade() {
-        return prioridade;
-    }
+	public void setStatus(StatusDoChamado status) {
+		this.status = status;
+	}
 
-    public void setPrioridade(PrioridadeDoChamado prioridade) {
-        this.prioridade = prioridade;
-    }
+	public PrioridadeDoChamado getPrioridade() {
+		return prioridade;
+	}
 
-    public LocalDate getPrazo() {
-        return prazo;
-    }
+	public void setPrioridade(PrioridadeDoChamado prioridade) {
+		this.prioridade = prioridade;
+	}
 
-    public void setPrazo(LocalDate prazo) {
-        this.prazo = prazo;
-    }
+	public LocalDate getPrazo() {
+		return prazo;
+	}
 
-    public Instant getCriadoEm() {
-        return criadoEm;
-    }
+	public void setPrazo(LocalDate prazo) {
+		this.prazo = prazo;
+	}
 
-    public Instant getAtualizadoEm() {
-        return atualizadoEm;
-    }
+	public Instant getCriadoEm() {
+		return criadoEm;
+	}
+
+	public Instant getAtualizadoEm() {
+		return atualizadoEm;
+	}
 }
