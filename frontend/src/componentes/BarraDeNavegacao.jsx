@@ -67,16 +67,29 @@ export default function BarraDeNavegacao() {
               </li>
             )}
 
+            {/* Links exclusivos do morador */}
             {usuarioLogado?.perfil === "MORADOR" && (
-              <li className="nav-item">
-                <NavLink
-                  className="nav-link"
-                  to="/chamados/novo"
-                  onClick={fecharMenu}
-                >
-                  Novo chamado
-                </NavLink>
-              </li>
+              <>
+                <li className="nav-item">
+                  <NavLink
+                    className="nav-link"
+                    to="/chamados"
+                    end
+                    onClick={fecharMenu}
+                  >
+                    Meus chamados
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink
+                    className="nav-link"
+                    to="/chamados/novo"
+                    onClick={fecharMenu}
+                  >
+                    Novo chamado
+                  </NavLink>
+                </li>
+              </>
             )}
           </ul>
 
