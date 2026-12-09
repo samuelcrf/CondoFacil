@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import SeloDeStatus from "../componentes/SeloDeStatus.jsx";
+import { useAutenticacao } from "../contexto/useAutenticacao.js";
 import { consultarChamado } from "../servicos/servicoDeChamados.js";
 import {
   formatarData,
@@ -26,7 +27,10 @@ function mensagemParaOErro(erro) {
 export default function PaginaDeDetalheDoChamado() {
   // Número do chamado, lido do endereço da página.
   const { idDoChamado } = useParams();
-  // Dados recebidos da API, ou null enquanto carrega (ou se der erro).
+
+  const { usuarioLogado } = useAutenticacao();
+  const ehSindico = usuarioLogado?.perfil === "SINDICO";
+
   const [chamado, setChamado] = useState(null);
   const [mensagemDeErro, setMensagemDeErro] = useState("");
 
@@ -51,7 +55,13 @@ export default function PaginaDeDetalheDoChamado() {
   return (
     <section>
       <p>
-        <Link to="/chamados">&larr; Voltar para meus chamados</Link>
+        {ehSindico ? (
+          <Link to="/chamados-do-condominio">
+            &larr; Voltar para os chamados do condomínio
+          </Link>
+        ) : (
+          <Link to="/chamados">&larr; Voltar para meus chamados</Link>
+        )}
       </p>
 
       {mensagemDeErro && (
@@ -84,7 +94,7 @@ export default function PaginaDeDetalheDoChamado() {
             <dd className="col-sm-8">{chamado.localDoProblema ?? "-"}</dd>
 
             <dt className="col-sm-4">Descrição</dt>
-            {/* pre-wrap mantém as quebras de linha que o morador digitou */}
+
             <dd className="col-sm-8" style={{ whiteSpace: "pre-wrap" }}>
               {chamado.descricao}
             </dd>

@@ -7,6 +7,7 @@ import PaginaDeAberturaDeChamado from "./paginas/PaginaDeAberturaDeChamado.jsx";
 import PaginaDeAcessoNegado from "./paginas/PaginaDeAcessoNegado.jsx";
 import PaginaDeCadastroDeCondominio from "./paginas/PaginaDeCadastroDeCondominio.jsx";
 import PaginaDeCadastroDeUsuario from "./paginas/PaginaDeCadastroDeUsuario.jsx";
+import PaginaDeChamadosDoCondominio from "./paginas/PaginaDeChamadosDoCondominio.jsx";
 import PaginaDeDetalheDoChamado from "./paginas/PaginaDeDetalheDoChamado.jsx";
 import PaginaDeMeusChamados from "./paginas/PaginaDeMeusChamados.jsx";
 import PaginaDeUsuariosDoCondominio from "./paginas/PaginaDeUsuariosDoCondominio.jsx";
@@ -31,6 +32,10 @@ export default function App() {
             path="/usuarios/novo"
             element={<PaginaDeCadastroDeUsuario />}
           />
+          <Route
+            path="/chamados-do-condominio"
+            element={<PaginaDeChamadosDoCondominio />}
+          />
         </Route>
 
         <Route element={<RotaProtegida perfisPermitidos={["MORADOR"]} />}>
@@ -39,6 +44,11 @@ export default function App() {
             path="/chamados/novo"
             element={<PaginaDeAberturaDeChamado />}
           />
+        </Route>
+
+        <Route
+          element={<RotaProtegida perfisPermitidos={["MORADOR", "SINDICO"]} />}
+        >
           <Route
             path="/chamados/:idDoChamado"
             element={<PaginaDeDetalheDoChamado />}

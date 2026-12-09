@@ -10,44 +10,61 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.condofacil.seguranca.UsuarioAutenticado;
+import br.com.condofacil.usuario.PerfilDeUsuario;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/chamados")
 public class ChamadoController {
 
-	private final AberturaDeChamadoServico aberturaDeChamadoServico;
-	private final ConsultaDeChamadosServico consultaDeChamadosServico;
+    private final AberturaDeChamadoServico aberturaDeChamadoServico;
+    private final ConsultaDeChamadosServico consultaDeChamadosServico;
 
-	public ChamadoController(AberturaDeChamadoServico aberturaDeChamadoServico,
-			ConsultaDeChamadosServico consultaDeChamadosServico) {
-		this.aberturaDeChamadoServico = aberturaDeChamadoServico;
-		this.consultaDeChamadosServico = consultaDeChamadosServico;
-	}
+    public ChamadoController(AberturaDeChamadoServico aberturaDeChamadoServico,
+                             ConsultaDeChamadosServico consultaDeChamadosServico) {
+        this.aberturaDeChamadoServico = aberturaDeChamadoServico;
+        this.consultaDeChamadosServico = consultaDeChamadosServico;
+    }
 
-	@PostMapping
-	@ResponseStatus(HttpStatus.CREATED)
-	@PreAuthorize("hasRole('MORADOR')")
-	public ChamadoResposta abrir(@Valid @RequestBody AberturaDeChamadoRequisicao requisicao,
-			@AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
-		return aberturaDeChamadoServico.abrir(usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), requisicao);
-	}
 
-	@GetMapping("/meus")
-	@PreAuthorize("hasRole('MORADOR')")
-	public List<ChamadoResposta> listarMeus(@AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
-		return consultaDeChamadosServico.listarDoMorador(usuarioLogado.getIdDoCondominio(), usuarioLogado.getId());
-	}
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('MORADOR')")
+    public ChamadoResposta abrir(@Valid @RequestBody AberturaDeChamadoRequisicao requisicao,
+                                 @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        return aberturaDeChamadoServico.abrir(
+                usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), requisicao);
+    }
 
-	@GetMapping("/{idDoChamado}")
-	@PreAuthorize("hasRole('MORADOR')")
-	public ChamadoResposta buscarPorId(@PathVariable Long idDoChamado,
-			@AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
-		return consultaDeChamadosServico.buscarDoMorador(usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(),
-				idDoChamado);
-	}
+    @GetMapping("/meus")
+    @PreAuthorize("hasRole('MORADOR')")
+    public List<ChamadoResposta> listarMeus(@AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        return consultaDeChamadosServico.listarDoMorador(
+                usuarioLogado.getIdDoCondominio(), usuarioLogado.getId());
+    }
+
+
+    @GetMapping
+    @PreAuthorize("hasRole('SINDICO')")
+    public List<ChamadoResposta> listarDoCondominio(@RequestParam(required = false) StatusDoChamado status,
+                                                    @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        return consultaDeChamadosServico.listarDoCondominio(usuarioLogado.getIdDoCondominio(), status);
+    }
+
+
+    @GetMapping("/{idDoChamado}")
+    @PreAuthorize("hasAnyRole('MORADOR', 'SINDICO')")
+    public ChamadoResposta buscarPorId(@PathVariable Long idDoChamado,
+                                       @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        if (usuarioLogado.getPerfil() == PerfilDeUsuario.SINDICO) {
+            return consultaDeChamadosServico.buscarDoCondominio(usuarioLogado.getIdDoCondominio(), idDoChamado);
+        }
+        return consultaDeChamadosServico.buscarDoMorador(
+                usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), idDoChamado);
+    }
 }
