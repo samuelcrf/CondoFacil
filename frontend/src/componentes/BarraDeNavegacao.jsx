@@ -56,18 +56,28 @@ export default function BarraDeNavegacao() {
             </li>
 
             {usuarioLogado?.perfil === "SINDICO" && (
-              <li className="nav-item">
-                <NavLink
-                  className="nav-link"
-                  to="/usuarios"
-                  onClick={fecharMenu}
-                >
-                  Usuários
-                </NavLink>
-              </li>
+              <>
+                <li className="nav-item">
+                  <NavLink
+                    className="nav-link"
+                    to="/chamados-do-condominio"
+                    onClick={fecharMenu}
+                  >
+                    Chamados
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink
+                    className="nav-link"
+                    to="/usuarios"
+                    onClick={fecharMenu}
+                  >
+                    Usuários
+                  </NavLink>
+                </li>
+              </>
             )}
 
-            {/* Links exclusivos do morador */}
             {usuarioLogado?.perfil === "MORADOR" && (
               <>
                 <li className="nav-item">

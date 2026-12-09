@@ -14,6 +14,15 @@ export function listarMeusChamados() {
   });
 }
 
+export function listarChamadosDoCondominio(status) {
+  // encodeURIComponent protege o endereço caso o valor tenha caracteres especiais
+  const parteDoFiltro = status ? `?status=${encodeURIComponent(status)}` : "";
+  return chamarApi(`/api/chamados${parteDoFiltro}`, {
+    mensagemPadraoDeErro:
+      "Não foi possível carregar os chamados do condomínio.",
+  });
+}
+
 export function consultarChamado(idDoChamado) {
   return chamarApi(`/api/chamados/${idDoChamado}`, {
     mensagemPadraoDeErro: "Não foi possível carregar o chamado.",
