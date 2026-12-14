@@ -50,8 +50,9 @@ public class ConfiguracaoDeSeguranca {
 						.requestMatchers(HttpMethod.POST, "/api/autenticacao/login", "/api/autenticacao/logout")
 						.permitAll().requestMatchers("/api/usuarios", "/api/usuarios/**").hasRole("SINDICO")
 						.requestMatchers(HttpMethod.POST, "/api/chamados").hasRole("MORADOR")
-						.requestMatchers(HttpMethod.GET, "/api/chamados").hasRole("SINDICO").requestMatchers("/api/**")
-						.authenticated()
+						.requestMatchers(HttpMethod.GET, "/api/chamados").hasRole("SINDICO")
+						.requestMatchers(HttpMethod.PUT, "/api/chamados/*/prioridade-e-prazo").hasRole("SINDICO")
+						.requestMatchers("/api/**").authenticated()
 
 						.anyRequest().permitAll())
 
