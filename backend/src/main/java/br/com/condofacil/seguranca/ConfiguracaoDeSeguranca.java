@@ -52,6 +52,7 @@ public class ConfiguracaoDeSeguranca {
 						.requestMatchers(HttpMethod.POST, "/api/chamados").hasRole("MORADOR")
 						.requestMatchers(HttpMethod.GET, "/api/chamados").hasRole("SINDICO")
 						.requestMatchers(HttpMethod.PUT, "/api/chamados/*/prioridade-e-prazo").hasRole("SINDICO")
+						.requestMatchers(HttpMethod.PUT, "/api/chamados/*/prestador").hasRole("SINDICO")
 						.requestMatchers("/api/**").authenticated()
 
 						.anyRequest().permitAll())

@@ -36,3 +36,11 @@ export function definirPrioridadeEPrazo(idDoChamado, dados) {
     mensagemPadraoDeErro: "Não foi possível salvar a prioridade e o prazo.",
   });
 }
+
+export function atribuirPrestador(idDoChamado, idDoPrestador) {
+  return chamarApi(`/api/chamados/${idDoChamado}/prestador`, {
+    metodo: "PUT",
+    corpoJson: { idDoPrestador },
+    mensagemPadraoDeErro: "Não foi possível atribuir o prestador.",
+  });
+}
