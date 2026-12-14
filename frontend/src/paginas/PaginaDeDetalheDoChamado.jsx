@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-
+import FormularioDeAtribuicaoDePrestador from "../componentes/FormularioDeAtribuicaoDePrestador.jsx";
 import FormularioDePrioridadeEPrazo from "../componentes/FormularioDePrioridadeEPrazo.jsx";
 import SeloDeStatus from "../componentes/SeloDeStatus.jsx";
 import { useAutenticacao } from "../contexto/useAutenticacao.js";
@@ -136,6 +136,13 @@ export default function PaginaDeDetalheDoChamado() {
 
           {ehSindico && (
             <FormularioDePrioridadeEPrazo
+              chamado={chamado}
+              aoSalvar={setChamado}
+            />
+          )}
+
+          {ehSindico && (
+            <FormularioDeAtribuicaoDePrestador
               chamado={chamado}
               aoSalvar={setChamado}
             />
