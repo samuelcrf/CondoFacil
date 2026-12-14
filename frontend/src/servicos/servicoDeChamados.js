@@ -28,3 +28,11 @@ export function consultarChamado(idDoChamado) {
     mensagemPadraoDeErro: "Não foi possível carregar o chamado.",
   });
 }
+
+export function definirPrioridadeEPrazo(idDoChamado, dados) {
+  return chamarApi(`/api/chamados/${idDoChamado}/prioridade-e-prazo`, {
+    metodo: "PUT",
+    corpoJson: dados,
+    mensagemPadraoDeErro: "Não foi possível salvar a prioridade e o prazo.",
+  });
+}

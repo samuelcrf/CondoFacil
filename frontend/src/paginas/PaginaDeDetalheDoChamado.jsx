@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import FormularioDePrioridadeEPrazo from "../componentes/FormularioDePrioridadeEPrazo.jsx";
 import SeloDeStatus from "../componentes/SeloDeStatus.jsx";
 import { useAutenticacao } from "../contexto/useAutenticacao.js";
 import { consultarChamado } from "../servicos/servicoDeChamados.js";
@@ -27,10 +28,10 @@ function mensagemParaOErro(erro) {
 export default function PaginaDeDetalheDoChamado() {
   // Número do chamado, lido do endereço da página.
   const { idDoChamado } = useParams();
-
+  // O link de voltar leva para a lista do perfil de quem está vendo: o síndico tem a lista do condomínio.
   const { usuarioLogado } = useAutenticacao();
   const ehSindico = usuarioLogado?.perfil === "SINDICO";
-
+  // Dados recebidos da API, ou null enquanto carrega (ou se der erro).
   const [chamado, setChamado] = useState(null);
   const [mensagemDeErro, setMensagemDeErro] = useState("");
 
@@ -94,7 +95,7 @@ export default function PaginaDeDetalheDoChamado() {
             <dd className="col-sm-8">{chamado.localDoProblema ?? "-"}</dd>
 
             <dt className="col-sm-4">Descrição</dt>
-
+            {/* pre-wrap mantém as quebras de linha que o morador digitou */}
             <dd className="col-sm-8" style={{ whiteSpace: "pre-wrap" }}>
               {chamado.descricao}
             </dd>
@@ -132,6 +133,13 @@ export default function PaginaDeDetalheDoChamado() {
               {formatarDataEHora(chamado.atualizadoEm)}
             </dd>
           </dl>
+
+          {ehSindico && (
+            <FormularioDePrioridadeEPrazo
+              chamado={chamado}
+              aoSalvar={setChamado}
+            />
+          )}
         </>
       )}
     </section>

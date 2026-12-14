@@ -30,3 +30,10 @@ export function classeDoSeloDeStatus(status) {
 export function rotuloDaPrioridade(prioridade) {
   return rotulosPorPrioridade[prioridade] ?? prioridade;
 }
+
+export const prioridadesDeChamado = [
+  { valor: "BAIXA", rotulo: rotulosPorPrioridade.BAIXA },
+  { valor: "MEDIA", rotulo: rotulosPorPrioridade.MEDIA },
+  { valor: "ALTA", rotulo: rotulosPorPrioridade.ALTA },
+  { valor: "URGENTE", rotulo: rotulosPorPrioridade.URGENTE },
+];
