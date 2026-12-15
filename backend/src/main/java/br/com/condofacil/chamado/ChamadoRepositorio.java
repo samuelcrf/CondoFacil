@@ -21,5 +21,8 @@ public interface ChamadoRepositorio extends JpaRepository<Chamado, Long> {
 	@EntityGraph(attributePaths = { "morador", "prestador" })
 	List<Chamado> findAllByCondominioIdAndStatusOrderByCriadoEmDescIdDesc(Long condominioId, StatusDoChamado status);
 
+	@EntityGraph(attributePaths = { "morador", "prestador" })
+	List<Chamado> findAllByCondominioIdAndPrestadorIdOrderByCriadoEmDescIdDesc(Long condominioId, Long prestadorId);
+	
 	Optional<Chamado> findByIdAndCondominioId(Long id, Long condominioId);
 }
