@@ -27,15 +27,21 @@ public class ChamadoController {
     private final ConsultaDeChamadosServico consultaDeChamadosServico;
     private final DefinicaoDePrioridadeEPrazoServico definicaoDePrioridadeEPrazoServico;
     private final AtribuicaoDePrestadorServico atribuicaoDePrestadorServico;
+    private final MudancaDeStatusServico mudancaDeStatusServico;
+    private final ConsultaDeHistoricoDeStatusServico consultaDeHistoricoDeStatusServico;
 
     public ChamadoController(AberturaDeChamadoServico aberturaDeChamadoServico,
                              ConsultaDeChamadosServico consultaDeChamadosServico,
                              DefinicaoDePrioridadeEPrazoServico definicaoDePrioridadeEPrazoServico,
-                             AtribuicaoDePrestadorServico atribuicaoDePrestadorServico) {
+                             AtribuicaoDePrestadorServico atribuicaoDePrestadorServico,
+                             MudancaDeStatusServico mudancaDeStatusServico,
+                             ConsultaDeHistoricoDeStatusServico consultaDeHistoricoDeStatusServico) {
         this.aberturaDeChamadoServico = aberturaDeChamadoServico;
         this.consultaDeChamadosServico = consultaDeChamadosServico;
         this.definicaoDePrioridadeEPrazoServico = definicaoDePrioridadeEPrazoServico;
         this.atribuicaoDePrestadorServico = atribuicaoDePrestadorServico;
+        this.mudancaDeStatusServico = mudancaDeStatusServico;
+        this.consultaDeHistoricoDeStatusServico = consultaDeHistoricoDeStatusServico;
     }
 
     @PostMapping
@@ -47,14 +53,16 @@ public class ChamadoController {
                 usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), requisicao);
     }
 
-   
     @GetMapping("/meus")
-    @PreAuthorize("hasRole('MORADOR')")
+    @PreAuthorize("hasAnyRole('MORADOR', 'PRESTADOR')")
     public List<ChamadoResposta> listarMeus(@AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        if (usuarioLogado.getPerfil() == PerfilDeUsuario.PRESTADOR) {
+            return consultaDeChamadosServico.listarDoPrestador(
+                    usuarioLogado.getIdDoCondominio(), usuarioLogado.getId());
+        }
         return consultaDeChamadosServico.listarDoMorador(
                 usuarioLogado.getIdDoCondominio(), usuarioLogado.getId());
     }
-
 
     @GetMapping
     @PreAuthorize("hasRole('SINDICO')")
@@ -63,16 +71,18 @@ public class ChamadoController {
         return consultaDeChamadosServico.listarDoCondominio(usuarioLogado.getIdDoCondominio(), status);
     }
 
-  
     @GetMapping("/{idDoChamado}")
-    @PreAuthorize("hasAnyRole('MORADOR', 'SINDICO')")
+    @PreAuthorize("hasAnyRole('MORADOR', 'SINDICO', 'PRESTADOR')")
     public ChamadoResposta buscarPorId(@PathVariable Long idDoChamado,
                                        @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
-        if (usuarioLogado.getPerfil() == PerfilDeUsuario.SINDICO) {
-            return consultaDeChamadosServico.buscarDoCondominio(usuarioLogado.getIdDoCondominio(), idDoChamado);
-        }
-        return consultaDeChamadosServico.buscarDoMorador(
-                usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), idDoChamado);
+        return switch (usuarioLogado.getPerfil()) {
+            case SINDICO -> consultaDeChamadosServico.buscarDoCondominio(
+                    usuarioLogado.getIdDoCondominio(), idDoChamado);
+            case PRESTADOR -> consultaDeChamadosServico.buscarDoPrestador(
+                    usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), idDoChamado);
+            case MORADOR -> consultaDeChamadosServico.buscarDoMorador(
+                    usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), idDoChamado);
+        };
     }
 
     @PutMapping("/{idDoChamado}/prioridade-e-prazo")
@@ -91,5 +101,31 @@ public class ChamadoController {
                                              @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
         return atribuicaoDePrestadorServico.atribuir(
                 usuarioLogado.getIdDoCondominio(), idDoChamado, requisicao);
+    }
+
+    @PutMapping("/{idDoChamado}/status")
+    @PreAuthorize("hasAnyRole('MORADOR', 'SINDICO', 'PRESTADOR')")
+    public ChamadoResposta mudarStatus(@PathVariable Long idDoChamado,
+                                       @Valid @RequestBody MudancaDeStatusRequisicao requisicao,
+                                       @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        return mudancaDeStatusServico.mudar(
+                usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), usuarioLogado.getPerfil(),
+                idDoChamado, requisicao.status());
+    }
+
+    @GetMapping("/{idDoChamado}/status-permitidos")
+    @PreAuthorize("hasAnyRole('MORADOR', 'SINDICO', 'PRESTADOR')")
+    public List<StatusDoChamado> listarStatusPermitidos(@PathVariable Long idDoChamado,
+                                                        @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        return mudancaDeStatusServico.listarStatusPermitidos(
+                usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), usuarioLogado.getPerfil(), idDoChamado);
+    }
+
+    @GetMapping("/{idDoChamado}/historico-de-status")
+    @PreAuthorize("hasAnyRole('MORADOR', 'SINDICO', 'PRESTADOR')")
+    public List<HistoricoDeStatusResposta> listarHistoricoDeStatus(@PathVariable Long idDoChamado,
+                                                                   @AuthenticationPrincipal UsuarioAutenticado usuarioLogado) {
+        return consultaDeHistoricoDeStatusServico.listar(
+                usuarioLogado.getIdDoCondominio(), usuarioLogado.getId(), usuarioLogado.getPerfil(), idDoChamado);
     }
 }

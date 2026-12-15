@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import FormularioDeAtribuicaoDePrestador from "../componentes/FormularioDeAtribuicaoDePrestador.jsx";
 import FormularioDePrioridadeEPrazo from "../componentes/FormularioDePrioridadeEPrazo.jsx";
+import HistoricoDeStatus from "../componentes/HistoricoDeStatus.jsx";
+import PainelDeStatusDoChamado from "../componentes/PainelDeStatusDoChamado.jsx";
 import SeloDeStatus from "../componentes/SeloDeStatus.jsx";
 import { useAutenticacao } from "../contexto/useAutenticacao.js";
 import { consultarChamado } from "../servicos/servicoDeChamados.js";
@@ -133,7 +135,7 @@ export default function PaginaDeDetalheDoChamado() {
               {formatarDataEHora(chamado.atualizadoEm)}
             </dd>
           </dl>
-
+          <PainelDeStatusDoChamado chamado={chamado} aoMudar={setChamado} />
           {ehSindico && (
             <FormularioDePrioridadeEPrazo
               chamado={chamado}
@@ -147,6 +149,7 @@ export default function PaginaDeDetalheDoChamado() {
               aoSalvar={setChamado}
             />
           )}
+          <HistoricoDeStatus chamado={chamado} />
         </>
       )}
     </section>

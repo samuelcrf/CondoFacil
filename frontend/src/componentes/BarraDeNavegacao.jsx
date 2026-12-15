@@ -78,6 +78,19 @@ export default function BarraDeNavegacao() {
               </>
             )}
 
+            {usuarioLogado?.perfil === "PRESTADOR" && (
+              <li className="nav-item">
+                <NavLink
+                  className="nav-link"
+                  to="/chamados"
+                  end
+                  onClick={fecharMenu}
+                >
+                  Meus chamados
+                </NavLink>
+              </li>
+            )}
+
             {usuarioLogado?.perfil === "MORADOR" && (
               <>
                 <li className="nav-item">
