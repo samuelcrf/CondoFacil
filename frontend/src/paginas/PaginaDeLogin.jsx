@@ -30,7 +30,7 @@ export default function PaginaDeLogin() {
   }
 
   return (
-    <section style={{ maxWidth: "26rem" }}>
+    <section className="cartao-de-acesso">
       <h1 className="h3">Entrar</h1>
       <p className="text-muted">Use o e-mail e a senha cadastrados.</p>
 

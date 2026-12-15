@@ -1,0 +1,501 @@
+:root {
+  /* Cor principal do sistema (azul) e variações */
+  --cor-principal: #3b5bdb;
+  --cor-principal-escura: #2b44b0;
+  --cor-fundo-da-pagina: #eef2fb;
+  --cor-barra-inicio: #1c2a52;
+  --cor-barra-fim: #34509e;
+
+  /* O Bootstrap usa estas variáveis em links e destaques */
+  --bs-primary: #3b5bdb;
+  --bs-primary-rgb: 59, 91, 219;
+  --bs-link-color: #3b5bdb;
+  --bs-link-color-rgb: 59, 91, 219;
+  --bs-link-hover-color: #2b44b0;
+  --bs-link-hover-color-rgb: 43, 68, 176;
+  --bs-body-bg: #eef2fb;
+  --bs-body-color: #1f2a44;
+  --bs-border-radius: 0.6rem;
+}
+
+/* Fundo da página: degradê suave em vez de branco liso */
+body {
+  background: linear-gradient(180deg, #e6ecfb 0%, #f5f7fd 60%, #f5f7fd 100%);
+  background-attachment: fixed;
+  color: #1f2a44;
+}
+
+/* ---------- Barra de navegação ---------- */
+.barra-do-sistema {
+  background: linear-gradient(
+    90deg,
+    var(--cor-barra-inicio),
+    var(--cor-barra-fim)
+  );
+  box-shadow: 0 2px 10px rgba(28, 42, 82, 0.25);
+}
+
+.barra-do-sistema .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.barra-do-sistema .nav-link {
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  margin: 0 0.1rem;
+  transition: background-color 0.15s ease;
+}
+
+.barra-do-sistema .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Item do menu da página atual */
+.barra-do-sistema .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+/* ---------- Painel branco onde fica o conteúdo de cada página ---------- */
+.painel {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(31, 42, 68, 0.08);
+  padding: 1.75rem;
+}
+
+@media (max-width: 575.98px) {
+  .painel {
+    padding: 1.1rem;
+  }
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  border-radius: 0.6rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  --bs-btn-bg: #3b5bdb;
+  --bs-btn-border-color: #3b5bdb;
+  --bs-btn-hover-bg: #2b44b0;
+  --bs-btn-hover-border-color: #2b44b0;
+  --bs-btn-active-bg: #243a96;
+  --bs-btn-active-border-color: #243a96;
+  --bs-btn-disabled-bg: #3b5bdb;
+  --bs-btn-disabled-border-color: #3b5bdb;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #3b5bdb;
+  --bs-btn-border-color: #3b5bdb;
+  --bs-btn-hover-bg: #3b5bdb;
+  --bs-btn-hover-border-color: #3b5bdb;
+  --bs-btn-active-bg: #2b44b0;
+  --bs-btn-active-border-color: #2b44b0;
+}
+
+/* ---------- Formulários ---------- */
+.form-control,
+.form-select {
+  border-radius: 0.6rem;
+  border-color: #ccd5ea;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #3b5bdb;
+  box-shadow: 0 0 0 0.2rem rgba(59, 91, 219, 0.2);
+}
+
+/* ---------- Cartões ---------- */
+.card {
+  border: 0;
+  border-radius: 0.9rem;
+  box-shadow: 0 2px 12px rgba(31, 42, 68, 0.1);
+}
+
+/* ---------- Tabelas ---------- */
+.table {
+  --bs-table-striped-bg: #f4f7fe;
+  --bs-table-hover-bg: #eaf0fd;
+}
+
+.table thead th {
+  background-color: #eaf0fd;
+  color: #2b3a67;
+  font-weight: 600;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+
+.table thead th:first-child {
+  border-top-left-radius: 0.6rem;
+}
+
+.table thead th:last-child {
+  border-top-right-radius: 0.6rem;
+}
+
+/* ---------- Selos de status e etiquetas ---------- */
+.badge {
+  border-radius: 999px;
+  padding: 0.45em 0.8em;
+  font-weight: 600;
+}
+
+/* ---------- Listas (ex.: histórico de status) ---------- */
+.list-group-item {
+  border-color: #e3e9f6;
+}
+
+/* ---------- Alertas ---------- */
+.alert {
+  border: 0;
+  border-radius: 0.7rem;
+}
+
+/* ---------- Página inicial ---------- */
+.destaque-inicial {
+  background: linear-gradient(135deg, #3b5bdb 0%, #5b7cf0 55%, #7f9bff 100%);
+  border-radius: 1rem;
+  color: #ffffff;
+  padding: 2.25rem 2rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 8px 24px rgba(59, 91, 219, 0.3);
+}
+
+.destaque-inicial h1 {
+  font-weight: 700;
+}
+
+.destaque-inicial p {
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 38rem;
+}
+
+.destaque-inicial .btn-light {
+  color: #2b44b0;
+  font-weight: 600;
+}
+
+.destaque-inicial .btn-outline-light:hover {
+  color: #2b44b0;
+}
+
+/* Cartões de atalho da página inicial */
+.atalho {
+  display: block;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 0.9rem;
+  background-color: #ffffff;
+  border: 1px solid #e3e9f6;
+  box-shadow: 0 2px 10px rgba(31, 42, 68, 0.06);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.atalho:hover {
+  transform: translateY(-3px);
+  border-color: #3b5bdb;
+  box-shadow: 0 8px 20px rgba(59, 91, 219, 0.18);
+  color: inherit;
+}
+
+.atalho .atalho-titulo {
+  font-weight: 700;
+  color: #2b44b0;
+  margin-bottom: 0.25rem;
+}
+
+.atalho .atalho-descricao {
+  color: #6b7694;
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape-do-sistema {
+  background-color: transparent;
+  border-top: 1px solid #d9e1f4;
+}
+
+/* ---------- Títulos das páginas ---------- */
+.painel h1.h3 {
+  font-weight: 700;
+  color: #1c2a52;
+  position: relative;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+/* Barrinha colorida embaixo do título */
+.painel h1.h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #3b5bdb, #7f9bff);
+}
+
+.painel h2.h5,
+.painel h2.h6 {
+  font-weight: 700;
+  color: #1c2a52;
+}
+
+/* ---------- Selos (status, perfil, ativo/inativo) em tons suaves, com bolinha ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.badge::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin-right: 0.45em;
+}
+
+/* O Bootstrap usa !important nestas classes, por isso precisamos dele aqui também */
+.badge.text-bg-primary {
+  background-color: #e3e9ff !important;
+  color: #2b44b0 !important;
+}
+
+.badge.text-bg-success {
+  background-color: #d9f4e4 !important;
+  color: #17643b !important;
+}
+
+.badge.text-bg-warning {
+  background-color: #fff1cc !important;
+  color: #8a5a00 !important;
+}
+
+.badge.text-bg-secondary {
+  background-color: #e8ebf2 !important;
+  color: #4a5470 !important;
+}
+
+.badge.text-bg-danger {
+  background-color: #fde1e1 !important;
+  color: #a12626 !important;
+}
+
+/* ---------- Tabelas dentro de uma moldura arredondada ---------- */
+.table-responsive {
+  border: 1px solid #e3e9f6;
+  border-radius: 0.9rem;
+}
+
+.table-responsive > .table {
+  margin-bottom: 0;
+}
+
+.table > tbody > tr {
+  transition: background-color 0.12s ease;
+}
+
+.table > tbody > tr:hover > * {
+  background-color: #eaf0fd;
+}
+
+.table > tbody > tr > td {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-color: #edf1fa;
+}
+
+/* ---------- Detalhe do chamado: dados em um quadro suave ---------- */
+.painel dl.row {
+  background-color: #f6f8fe;
+  border: 1px solid #e3e9f6;
+  border-radius: 0.9rem;
+  padding: 1.1rem 1rem 0.3rem;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.painel dl.row dt {
+  color: #6b7694;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.painel dl.row dd {
+  color: #1f2a44;
+}
+
+/* ---------- Histórico de status como linha do tempo ---------- */
+.historico-de-status {
+  border-radius: 0;
+  border-left: 3px solid #c9d4f5;
+  margin-left: 0.5rem;
+}
+
+.historico-de-status .list-group-item {
+  position: relative;
+  border: 0;
+  background-color: transparent;
+  padding: 0.4rem 0 1rem 1.5rem;
+}
+
+/* Bolinha de cada mudança, em cima da linha */
+.historico-de-status .list-group-item::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.65rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background-color: #3b5bdb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #c9d4f5;
+}
+
+/* ---------- Ícones ---------- */
+.icone {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.barra-do-sistema .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.barra-do-sistema .navbar-brand .icone {
+  width: 1.5em;
+  height: 1.5em;
+  padding: 0.2em;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Cartões de resumo da página inicial ---------- */
+.resumo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.9rem;
+  background-color: #ffffff;
+  border: 1px solid #e3e9f6;
+  box-shadow: 0 2px 10px rgba(31, 42, 68, 0.06);
+}
+
+.resumo .resumo-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.8rem;
+  font-size: 1.2rem;
+}
+
+.resumo .resumo-numero {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1c2a52;
+  margin: 0;
+}
+
+.resumo .resumo-rotulo {
+  margin: 0;
+  color: #6b7694;
+  font-size: 0.85rem;
+}
+
+.resumo-azul .resumo-icone {
+  background-color: #e3e9ff;
+  color: #2b44b0;
+}
+
+.resumo-amarelo .resumo-icone {
+  background-color: #fff1cc;
+  color: #8a5a00;
+}
+
+.resumo-verde .resumo-icone {
+  background-color: #d9f4e4;
+  color: #17643b;
+}
+
+.resumo-cinza .resumo-icone {
+  background-color: #e8ebf2;
+  color: #4a5470;
+}
+
+/* Ícone dentro dos cartões de atalho */
+.atalho .atalho-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, #3b5bdb, #7f9bff);
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- Tela de login ---------- */
+.cartao-de-acesso {
+  max-width: 26rem;
+  margin: 1rem auto;
+  padding: 1.75rem;
+  border-radius: 1rem;
+  background-color: #f6f8fe;
+  border: 1px solid #e3e9f6;
+}
+
+.cartao-de-acesso .btn-primary {
+  width: 100%;
+}
+
+/* ---------- Rodapé com nome do sistema ---------- */
+.rodape-do-sistema .container {
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Ajustes finais ---------- */
+
+/* Campos de formulário sempre brancos (o fundo da página é azulado) */
+.form-control,
+.form-select {
+  background-color: #ffffff;
+}
+
+.card {
+  --bs-card-bg: #f6f8fe;
+}
+
+/* Respiro antes do histórico de status */
+section[aria-label="Histórico de status"] {
+  margin-top: 1.75rem;
+}

@@ -9,7 +9,9 @@ export default function LayoutBase() {
       <BarraDeNavegacao />
 
       <main className="container py-4 flex-grow-1">
-        <Outlet />
+        <div className="painel">
+          <Outlet />
+        </div>
       </main>
 
       <RodapeDoSistema />

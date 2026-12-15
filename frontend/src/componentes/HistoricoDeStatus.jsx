@@ -48,7 +48,10 @@ export default function HistoricoDeStatus({ chamado }) {
       )}
 
       {mudancas && mudancas.length > 0 && (
-        <ul className="list-group" style={{ maxWidth: "45rem" }}>
+        <ul
+          className="list-group historico-de-status"
+          style={{ maxWidth: "45rem" }}
+        >
           {mudancas.map((mudanca) => (
             <li key={mudanca.id} className="list-group-item">
               <strong>{rotuloDoStatus(mudanca.statusAnterior)}</strong>
