@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 
 // Estilos do Bootstrap
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./estilos.css";
 
 import App from "./App.jsx";
 import ProvedorDeAutenticacao from "./contexto/ProvedorDeAutenticacao.jsx";

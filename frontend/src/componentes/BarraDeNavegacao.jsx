@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
 import { useAutenticacao } from "../contexto/useAutenticacao.js";
+import Icone from "./Icone.jsx";
 import { rotuloDoPerfil } from "../utilitarios/rotulosDePerfil.js";
 
 export default function BarraDeNavegacao() {
@@ -25,9 +26,10 @@ export default function BarraDeNavegacao() {
   }
 
   return (
-    <nav className="navbar navbar-expand-md navbar-dark bg-dark">
+    <nav className="navbar navbar-expand-md navbar-dark barra-do-sistema">
       <div className="container">
         <Link className="navbar-brand" to="/" onClick={fecharMenu}>
+          <Icone nome="predio" />
           CondoFácil
         </Link>
 

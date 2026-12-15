@@ -1,54 +1,99 @@
-import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import CartaoDoMeuCondominio from "../componentes/CartaoDoMeuCondominio.jsx";
+import Icone from "../componentes/Icone.jsx";
+import ResumoDosChamados from "../componentes/ResumoDosChamados.jsx";
 import { useAutenticacao } from "../contexto/useAutenticacao.js";
+
+const atalhosPorPerfil = {
+  SINDICO: [
+    {
+      endereco: "/chamados-do-condominio",
+      icone: "chamados",
+      titulo: "Chamados do condomínio",
+      descricao: "Veja, priorize e acompanhe todos os chamados.",
+    },
+    {
+      endereco: "/usuarios",
+      icone: "usuarios",
+      titulo: "Usuários",
+      descricao: "Cadastre moradores e prestadores.",
+    },
+  ],
+  MORADOR: [
+    {
+      endereco: "/chamados/novo",
+      icone: "mais",
+      titulo: "Novo chamado",
+      descricao: "Registre um problema de manutenção.",
+    },
+    {
+      endereco: "/chamados",
+      icone: "chamados",
+      titulo: "Meus chamados",
+      descricao: "Acompanhe o andamento do que você abriu.",
+    },
+  ],
+  PRESTADOR: [
+    {
+      endereco: "/chamados",
+      icone: "chamados",
+      titulo: "Meus chamados",
+      descricao: "Chamados atribuídos a você pelo síndico.",
+    },
+  ],
+};
 
 export default function PaginaInicial() {
   const { usuarioLogado } = useAutenticacao();
-
-  const [situacaoDaApi, setSituacaoDaApi] = useState("carregando");
-
-  useEffect(() => {
-    async function consultarSaudeDaApi() {
-      try {
-        const resposta = await fetch("/api/saude");
-        if (!resposta.ok) {
-          throw new Error("A API respondeu com erro");
-        }
-        const dados = await resposta.json();
-        setSituacaoDaApi(dados.situacao === "ONLINE" ? "online" : "offline");
-      } catch {
-        setSituacaoDaApi("offline");
-      }
-    }
-
-    consultarSaudeDaApi();
-  }, []);
+  const atalhos = usuarioLogado
+    ? (atalhosPorPerfil[usuarioLogado.perfil] ?? [])
+    : [];
 
   return (
     <section>
-      <h1 className="h3">Bem-vindo ao CondoFácil</h1>
-      <p className="text-muted">
-        Sistema de chamados de manutenção para condomínios.
-      </p>
+      <div className="destaque-inicial">
+        <h1 className="h2">Bem-vindo ao CondoFácil</h1>
+        <p className="mb-0">
+          {usuarioLogado
+            ? `Olá, ${usuarioLogado.nome}! Aqui você acompanha os chamados de manutenção do seu condomínio.`
+            : "Sistema de chamados de manutenção para condomínios: abra, acompanhe e resolva cada problema em um só lugar."}
+        </p>
 
-      {usuarioLogado && <CartaoDoMeuCondominio usuarioLogado={usuarioLogado} />}
-
-      <div className="card" style={{ maxWidth: "24rem" }}>
-        <div className="card-body">
-          <h2 className="h6 card-title">Situação da API</h2>
-
-          {situacaoDaApi === "carregando" && (
-            <span className="badge text-bg-secondary">Consultando...</span>
-          )}
-          {situacaoDaApi === "online" && (
-            <span className="badge text-bg-success">Online</span>
-          )}
-          {situacaoDaApi === "offline" && (
-            <span className="badge text-bg-danger">Offline</span>
-          )}
-        </div>
+        {!usuarioLogado && (
+          <div className="d-flex flex-wrap gap-2 mt-4">
+            <Link to="/login" className="btn btn-light">
+              Entrar
+            </Link>
+            <Link to="/cadastro" className="btn btn-outline-light">
+              Cadastrar condomínio
+            </Link>
+          </div>
+        )}
       </div>
+
+      {usuarioLogado && (
+        <>
+          <ResumoDosChamados perfil={usuarioLogado.perfil} />
+
+          <CartaoDoMeuCondominio usuarioLogado={usuarioLogado} />
+
+          <h2 className="h5 mb-3">O que você quer fazer?</h2>
+          <div className="row g-3">
+            {atalhos.map((atalho) => (
+              <div key={atalho.endereco} className="col-12 col-md-6 col-lg-4">
+                <Link to={atalho.endereco} className="atalho">
+                  <div className="atalho-icone">
+                    <Icone nome={atalho.icone} />
+                  </div>
+                  <p className="atalho-titulo">{atalho.titulo}</p>
+                  <p className="atalho-descricao">{atalho.descricao}</p>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
