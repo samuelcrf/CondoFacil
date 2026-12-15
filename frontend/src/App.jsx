@@ -38,8 +38,15 @@ export default function App() {
           />
         </Route>
 
-        <Route element={<RotaProtegida perfisPermitidos={["MORADOR"]} />}>
+        <Route
+          element={
+            <RotaProtegida perfisPermitidos={["MORADOR", "PRESTADOR"]} />
+          }
+        >
           <Route path="/chamados" element={<PaginaDeMeusChamados />} />
+        </Route>
+
+        <Route element={<RotaProtegida perfisPermitidos={["MORADOR"]} />}>
           <Route
             path="/chamados/novo"
             element={<PaginaDeAberturaDeChamado />}
@@ -47,7 +54,11 @@ export default function App() {
         </Route>
 
         <Route
-          element={<RotaProtegida perfisPermitidos={["MORADOR", "SINDICO"]} />}
+          element={
+            <RotaProtegida
+              perfisPermitidos={["MORADOR", "SINDICO", "PRESTADOR"]}
+            />
+          }
         >
           <Route
             path="/chamados/:idDoChamado"

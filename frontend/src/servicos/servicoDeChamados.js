@@ -44,3 +44,23 @@ export function atribuirPrestador(idDoChamado, idDoPrestador) {
     mensagemPadraoDeErro: "Não foi possível atribuir o prestador.",
   });
 }
+
+export function mudarStatusDoChamado(idDoChamado, novoStatus) {
+  return chamarApi(`/api/chamados/${idDoChamado}/status`, {
+    metodo: "PUT",
+    corpoJson: { status: novoStatus },
+    mensagemPadraoDeErro: "Não foi possível mudar o status do chamado.",
+  });
+}
+
+export function listarStatusPermitidos(idDoChamado) {
+  return chamarApi(`/api/chamados/${idDoChamado}/status-permitidos`, {
+    mensagemPadraoDeErro: "Não foi possível carregar as ações do chamado.",
+  });
+}
+
+export function listarHistoricoDeStatus(idDoChamado) {
+  return chamarApi(`/api/chamados/${idDoChamado}/historico-de-status`, {
+    mensagemPadraoDeErro: "Não foi possível carregar o histórico do chamado.",
+  });
+}

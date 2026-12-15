@@ -2,15 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import SeloDeStatus from "../componentes/SeloDeStatus.jsx";
+import { useAutenticacao } from "../contexto/useAutenticacao.js";
 import { listarMeusChamados } from "../servicos/servicoDeChamados.js";
 import { formatarDataEHora } from "../utilitarios/formatacaoDeDatas.js";
 import { rotuloDaCategoria } from "../utilitarios/rotulosDeCategoria.js";
-/**
- * Lista dos chamados abertos pelo morador logado, do mais novo para o mais antigo
- * Clicar no título leva ao detalhe do chamado.
- */
+
 export default function PaginaDeMeusChamados() {
-  // Lista recebida da API, ou null enquanto carrega.
+  // Perfil de quem está logado: o prestador não abre chamados, só atende os atribuídos a ele.
+  const { usuarioLogado } = useAutenticacao();
+  const ehPrestador = usuarioLogado?.perfil === "PRESTADOR";
+
   const [chamados, setChamados] = useState(null);
   const [mensagemDeErro, setMensagemDeErro] = useState("");
 
@@ -43,12 +44,17 @@ export default function PaginaDeMeusChamados() {
         <div>
           <h1 className="h3">Meus chamados</h1>
           <p className="text-muted">
-            Acompanhe o andamento dos chamados que você abriu.
+            {ehPrestador
+              ? "Chamados atribuídos a você pelo síndico."
+              : "Acompanhe o andamento dos chamados que você abriu."}
           </p>
         </div>
-        <Link to="/chamados/novo" className="btn btn-primary">
-          Novo chamado
-        </Link>
+        {/* Só o morador abre chamados */}
+        {!ehPrestador && (
+          <Link to="/chamados/novo" className="btn btn-primary">
+            Novo chamado
+          </Link>
+        )}
       </div>
 
       {mensagemDeErro && (
@@ -66,8 +72,14 @@ export default function PaginaDeMeusChamados() {
 
       {chamados && chamados.length === 0 && (
         <p>
-          Você ainda não abriu nenhum chamado.{" "}
-          <Link to="/chamados/novo">Abrir o primeiro chamado</Link>
+          {ehPrestador ? (
+            "Nenhum chamado foi atribuído a você ainda."
+          ) : (
+            <>
+              Você ainda não abriu nenhum chamado.{" "}
+              <Link to="/chamados/novo">Abrir o primeiro chamado</Link>
+            </>
+          )}
         </p>
       )}
 
